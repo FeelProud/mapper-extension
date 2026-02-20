@@ -1,0 +1,310 @@
+:root {
+  --bg: #1e1e2e;
+  --surface: #2a2a3d;
+  --text: #cdd6f4;
+  --text-dim: #6c7086;
+  --accent: #89b4fa;
+  --accent-hover: #74c7ec;
+  --success: #a6e3a1;
+  --warning: #f9e2af;
+  --error: #f38ba8;
+  --progress-bg: #313244;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 16px;
+}
+
+#header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+#site-info {
+  background: var(--surface);
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+/* ── Scan indicator ─────────────────────────────────────────── */
+.indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.indicator::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.indicator.scanning {
+  background: var(--surface);
+  color: var(--text-dim);
+}
+.indicator.scanning::before {
+  background: var(--text-dim);
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+.indicator.found {
+  background: rgba(166, 227, 161, 0.12);
+  color: var(--success);
+}
+.indicator.found::before { background: var(--success); }
+
+.indicator.none {
+  background: rgba(249, 226, 175, 0.12);
+  color: var(--warning);
+}
+.indicator.none::before { background: var(--warning); }
+
+.indicator.error {
+  background: rgba(243, 139, 168, 0.12);
+  color: var(--error);
+}
+.indicator.error::before { background: var(--error); }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* ── Sections ───────────────────────────────────────────────── */
+section {
+  margin-bottom: 4px;
+}
+
+.section-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--surface);
+  margin: 10px 0 12px;
+}
+
+.section-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* ── Progress ───────────────────────────────────────────────── */
+#maps-progress,
+#js-progress {
+  margin-bottom: 6px;
+}
+
+.phase-label {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+  min-height: 16px;
+}
+
+.progress-bar-container {
+  background: var(--progress-bg);
+  border-radius: 4px;
+  height: 6px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 0.25s ease;
+}
+
+.progress-text {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+/* ── Results ────────────────────────────────────────────────── */
+#maps-results,
+#js-results {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.result-ok {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--success);
+}
+
+.result-err {
+  font-size: 12px;
+  color: var(--error);
+}
+
+/* ── Toggle ─────────────────────────────────────────────────── */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-track {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  background: var(--progress-bg);
+  border-radius: 9px;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.toggle input:checked + .toggle-track {
+  background: var(--accent);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.toggle input:checked + .toggle-track .toggle-thumb {
+  transform: translateX(14px);
+}
+
+.toggle-label {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.toggle:hover .toggle-label {
+  color: var(--text);
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+
+button {
+  width: 100%;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+button.btn-secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+button.btn-secondary:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+button.btn-success {
+  background: var(--success);
+  color: var(--bg);
+}
+
+button.btn-success:hover:not(:disabled) {
+  background: #8fd48a;
+}
+
+/* ── Error log ──────────────────────────────────────────────── */
+.error-log {
+  margin-top: 8px;
+  max-height: 120px;
+  overflow-y: auto;
+  font-size: 11px;
+  background: var(--surface);
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.error-log h3 {
+  color: var(--error);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.error-log ul {
+  list-style: none;
+  color: var(--text-dim);
+}
+
+.error-log li {
+  padding: 2px 0;
+  word-break: break-all;
+}
+
+.hidden {
+  display: none;
+}

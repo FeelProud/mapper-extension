@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="container">
+    <div id="header">
+      <h1>Source Map Extractor</h1>
+      <label class="toggle" title="Prettify minified JS before saving">
+        <input type="checkbox" id="beautify-toggle" checked>
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        <span class="toggle-label">Beautify</span>
+      </label>
+    </div>
+
+    <div id="site-info">
+      <span id="site-name">---</span>
+    </div>
+
+    <!-- ── Source Maps section ── -->
+    <section id="maps-section">
+      <div class="section-title">Source Maps</div>
+
+      <div id="scan-indicator" class="indicator scanning">
+        <span id="map-status">Scanning page...</span>
+      </div>
+
+      <div id="maps-progress" class="hidden">
+        <div id="maps-phase-label" class="phase-label"></div>
+        <div class="progress-bar-container">
+          <div id="maps-progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="maps-progress-text" class="progress-text"></div>
+      </div>
+
+      <div id="maps-results" class="hidden">
+        <span id="source-count" class="result-ok"></span>
+        <span id="maps-error-count" class="result-err hidden"></span>
+      </div>
+
+      <div id="maps-error-log" class="hidden error-log">
+        <h3>Errors</h3>
+        <ul id="maps-error-list"></ul>
+      </div>
+
+      <div class="section-actions">
+        <button id="extract-btn" disabled>Extract Source Maps</button>
+        <button id="download-maps-zip-btn" class="btn-success hidden">Download Maps ZIP</button>
+      </div>
+    </section>
+
+    <!-- ── JS Files section ── -->
+    <section id="js-section" class="hidden">
+      <div class="section-divider"></div>
+      <div class="section-title">JS Files</div>
+
+      <div id="js-progress" class="hidden">
+        <div id="js-phase-label" class="phase-label"></div>
+        <div class="progress-bar-container">
+          <div id="js-progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="js-progress-text" class="progress-text"></div>
+      </div>
+
+      <div id="js-results" class="hidden">
+        <span id="js-count" class="result-ok"></span>
+        <span id="js-error-count" class="result-err hidden"></span>
+      </div>
+
+      <div id="js-error-log" class="hidden error-log">
+        <h3>Errors</h3>
+        <ul id="js-error-list"></ul>
+      </div>
+
+      <div class="section-actions">
+        <button id="download-js-btn" class="btn-secondary">Download JS Files</button>
+        <button id="download-js-zip-btn" class="btn-success hidden">Download JS ZIP</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
